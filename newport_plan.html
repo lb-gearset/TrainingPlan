@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Newport Marathon 2027 — training plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F6F8; --panel:#FFFFFF; --ink:#16263B; --muted:#5A6878; --line:#D3DBE2; --soft:#E8EDF1;
+  --hi:#CDEB2E; --hi-ink:#16263B; --mark-easy:#B4C1CC; --mark-hard:#16263B;
+  --display:"Barlow Condensed","Arial Narrow","Roboto Condensed",system-ui,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0F1B2B; --panel:#162538; --ink:#EAF0F5; --muted:#9DAEC0; --line:#2B3D55; --soft:#1B2C42;
+    --hi:#CDEB2E; --hi-ink:#0F1B2B; --mark-easy:#44586F; --mark-hard:#EAF0F5;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0F1B2B; --panel:#162538; --ink:#EAF0F5; --muted:#9DAEC0; --line:#2B3D55; --soft:#1B2C42;
+  --hi:#CDEB2E; --hi-ink:#0F1B2B; --mark-easy:#44586F; --mark-hard:#EAF0F5;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;
+  padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 56px}
+h1,h2,h3,p{margin:0}
+
+/* Top */
+.top h1{font-family:var(--display);font-weight:700;font-size:clamp(2.6rem,9vw,4rem);line-height:.95;letter-spacing:-.01em}
+.top .when{font-family:var(--display);font-weight:500;font-size:1.35rem;color:var(--muted);margin-top:6px}
+.top .now{margin-top:14px;font-weight:500}
+.top .now b{background:var(--hi);color:var(--hi-ink);padding:1px 7px;border-radius:3px;font-weight:600;margin-right:6px}
+
+/* The block at a glance */
+.strip{margin:26px 0 8px}
+.bars{display:grid;grid-template-columns:repeat(20,1fr);grid-auto-rows:92px;gap:3px;align-items:end}
+.bar{appearance:none;border:0;padding:0;margin:0;background:var(--mark-easy);border-radius:2px 2px 0 0;cursor:pointer;position:relative;min-height:6px}
+.bar.firm{background:var(--mark-hard)}
+.bar.now{background:var(--hi);outline:2px solid var(--ink);outline-offset:1px}
+.bar:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.flags{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin-top:22px;height:1.3rem}
+.flags span{position:relative}
+.flags b{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);white-space:nowrap;font-family:var(--display);font-weight:600;font-size:.86rem;line-height:1}
+.flags span:last-child b{left:auto;right:0;transform:none}
+.bar.flagged{box-shadow:inset 0 5px 0 var(--hi)}
+.nums{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin-top:4px;font-family:var(--display);font-size:.78rem;color:var(--muted);text-align:center}
+.phases{display:grid;grid-template-columns:7fr 5fr 6fr 2fr;gap:3px;margin-top:6px}
+.phases span{border-top:3px solid var(--line);padding-top:5px;font-size:.82rem;color:var(--muted);line-height:1.25}
+.phases span strong{display:block;color:var(--ink);font-family:var(--display);font-weight:600;font-size:.98rem}
+
+/* Paces */
+.paces{margin:22px 0 26px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.paces summary{cursor:pointer;padding:12px 0;font-weight:600;list-style-position:inside}
+.paces dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:2px 0 16px}
+.paces dt{color:var(--muted)}
+.paces dd{margin:0;font-weight:500}
+
+/* Weeks */
+.week{background:var(--panel);border:1px solid var(--line);border-radius:6px;margin-bottom:10px;overflow:hidden}
+.week.draft{border-style:dashed;background:transparent}
+.week>summary{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline;cursor:pointer;padding:14px 16px;list-style:none}
+.week>summary::-webkit-details-marker{display:none}
+.week>summary:focus-visible{outline:3px solid var(--hi);outline-offset:-3px}
+.wk-n{font-family:var(--display);font-weight:700;font-size:1.9rem;line-height:1;min-width:2.6ch}
+.wk-n small{font-size:.95rem;font-weight:500;color:var(--muted);margin-right:3px}
+.wk-d{color:var(--muted)}
+.wk-d em{font-style:normal;color:var(--ink);font-weight:500}
+.wk-km{font-family:var(--display);font-weight:600;font-size:1.25rem;white-space:nowrap}
+.week.this>summary .wk-n{background:var(--hi);color:var(--hi-ink);padding:2px 8px;border-radius:3px}
+.week.this>summary .wk-n small{color:var(--hi-ink)}
+.week[open]>summary{border-bottom:1px solid var(--line)}
+.note{padding:12px 16px 0;color:var(--muted);font-size:.95rem}
+
+.day{display:grid;grid-template-columns:3.4rem 1fr auto;gap:12px;padding:15px 16px 15px 12px;border-left:4px solid var(--mark-easy)}
+.day + .day{border-top:1px solid var(--soft)}
+.day.k-session,.day.k-long{border-left-color:var(--mark-hard)}
+.day.k-long{border-left-width:7px;padding-left:9px}
+.day.k-rest{border-left-style:dotted}
+.day.k-race{border-left-color:var(--hi);border-left-width:7px;padding-left:9px}
+.day.today{background:var(--soft)}
+.dow{display:block;font-family:var(--display);font-weight:600;font-size:1.15rem;line-height:1.1}
+.date{display:block;color:var(--muted);font-size:.84rem;white-space:nowrap}
+.today .dow::after{content:"today";display:block;width:max-content;margin-top:4px;background:var(--hi);color:var(--hi-ink);font-family:var(--body);font-size:.7rem;font-weight:600;padding:0 5px;border-radius:3px}
+.day h3{font-size:1.06rem;font-weight:600;line-height:1.3}
+.how{margin-top:4px}
+.why{margin-top:8px;color:var(--muted);font-size:.95rem}
+.why span{color:var(--ink);font-weight:600}
+.len{font-family:var(--display);font-weight:700;font-size:1.7rem;line-height:1;text-align:right;white-space:nowrap}
+.len small{font-size:.85rem;font-weight:500;color:var(--muted);margin-left:2px}
+.foot{margin-top:26px;color:var(--muted);font-size:.9rem;max-width:60ch}
+
+@media (max-width:480px){
+  body{font-size:16px}
+  .day{grid-template-columns:2.9rem 1fr auto;gap:10px}
+  .nums{font-size:.62rem}
+  .phases span{font-size:.72rem}
+}
+@media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
+
+/* 5K switch */
+.switch{margin:20px 0 4px;padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.sw-q{font-weight:600}
+.sw-b{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.sw-b button{appearance:none;font:inherit;font-weight:600;padding:8px 14px;border-radius:4px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.sw-b button[aria-pressed="true"]{background:var(--hi);color:var(--hi-ink);border-color:var(--hi-ink)}
+.sw-b button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.sw-t{margin-top:10px;color:var(--muted);font-size:.95rem;max-width:62ch}
+.bar.done{background:var(--mark-hard)}
+.paces{margin-bottom:0}
+.paces+.paces{margin-top:0;border-top:0}
+.paces:last-of-type{margin-bottom:26px}
+.paces p{margin:0 0 10px;color:var(--muted);max-width:62ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Newport Marathon</h1>
+    <p class="when">Sunday 18 April 2027</p>
+    <p class="now" id="now"></p>
+  </header>
+
+  <section class="strip" aria-label="The twenty weeks at a glance">
+    <div class="flags" id="flags" aria-hidden="true"></div>
+    <div class="bars" id="bars"></div>
+    <div class="nums" id="nums" aria-hidden="true"></div>
+    <div class="phases">
+      <span><strong>Speed and base</strong>weeks 1 to 7</span>
+      <span><strong>Marathon sessions</strong>8 to 12</span>
+      <span><strong>Race-specific</strong>13 to 18</span>
+      <span><strong>Taper</strong>19, 20</span>
+    </div>
+  </section>
+
+  <section class="switch" aria-label="What the 5K result changes">
+    <p class="sw-q">5000 m on the track, Saturday 19 December</p>
+    <div class="sw-b">
+      <button type="button" data-m="A" aria-pressed="false">16:29 or faster</button>
+      <button type="button" data-m="B" aria-pressed="false">16:30 or slower</button>
+    </div>
+    <p class="sw-t" id="swt"></p>
+  </section>
+
+  <details class="paces">
+    <summary>Paces and heart-rate caps</summary>
+    <dl>
+      <dt>Fast reps</dt><dd id="p-fast"></dd>
+      <dt>Threshold reps</dt><dd>3:36 to 3:42 per km, first rep 3:42 to 3:45</dd>
+      <dt>Float sessions</dt><dd>on at 3:46 to 3:50, floats at 4:08 to 4:15</dd>
+      <dt>Long-run quick part</dt><dd>start 3:50 to 3:55, nothing faster than 3:40</dd>
+      <dt>Marathon pace</dt><dd>3:54 to 3:58 per km until the week 7 test</dd>
+      <dt>Steady</dt><dd>average heart rate 145 or under</dd>
+      <dt>Easy, and Friday</dt><dd>average heart rate 135 or under</dd>
+      <dt>Long run, easy part</dt><dd>average heart rate 138 or under</dd>
+    </dl>
+  </details>
+  <details class="paces">
+    <summary>Strength A and B</summary>
+    <p>Tuesday and Friday, 20 minutes or more, logged as Strength. Never the evening before a session, a long run or a race. Your physio's exercises come first where they differ.</p>
+    <dl>
+      <dt>A, calf and hinge</dt><dd>Single-leg calf raise off a step, slow, 3 × 12 to 15 a side. Bent-knee single-leg calf raise, 3 × 12 to 15. Single-leg Romanian deadlift, 3 × 8 to 10. Side plank with top-leg lift, 3 × 30 seconds.</dd>
+      <dt>B, hip and knee</dt><dd>Slow step-down, 3 × 8 to 10 a side. Rear-foot-elevated split squat, 3 × 8. Single-leg glute bridge, 3 × 10 to 12. Short-lever Copenhagen plank, 3 × 20 seconds.</dd>
+      <dt>Load</dt><dd>The last two or three reps should be hard. When 3 × 15 is comfortable, add a backpack in 5 kg steps.</dd>
+    </dl>
+  </details>
+  <details class="paces">
+    <summary>Dark, ice, illness, a bad day</summary>
+    <dl>
+      <dt>Dark or ice</dt><dd>Fast reps go to the track or a lit loop. On ice the session moves a day or becomes hill strides.</dd>
+      <dt>Not there today</dt><dd>Judge it in the first rep. Keep the pace and cut the reps: 4 becomes 3, then 2.</dd>
+      <dt>Two broken nights</dt><dd>The next session runs easy.</dd>
+      <dt>Too wet to run</dt><dd>An easy run can go on the turbo: about an hour and a half of easy riding for an hour of running. A session moves a day instead of being ridden. The long run is never ridden.</dd>
+      <dt>Ill</dt><dd>Above the neck, easy only. Fever, chest or gut, stop. A lost week is not made up.</dd>
+      <dt>Knee</dt><dd>If it tightens, ease. If it does not settle, walk in. Cool-downs after fast work are short.</dd>
+    </dl>
+  </details>
+  <details class="paces">
+    <summary>Shoes</summary>
+    <dl>
+      <dt>Race-shoe trial</dt><dd>Puma Fast-R 3 on the threshold days of 3 and 22 December. Alphafly on 10 December and 7 January. The better one takes the long run on 10 January and the 10 km test. Decide by Sunday 17 January. Tell me how ankles, calves and the knee felt each time.</dd>
+      <dt>Road sessions, quick-finish long runs</dt><dd>Saucony Endorphin.</dd>
+      <dt>Fast reps, strides, steady runs</dt><dd>Adidas Evo SL.</dd>
+      <dt>Easy runs, Friday, easy long runs</dt><dd>Puma MagMax 2, and the yellow Zoom Fly 6 until about 650 km.</dd>
+      <dt>Wet days</dt><dd>Novablast 6 GTX.</dd>
+      <dt>Kiprun Tempo</dt><dd>Try it on an easy day first.</dd>
+      <dt>Megablast</dt><dd>At about 700 km it is done. Retire it.</dd>
+    </dl>
+  </details>
+
+  <main id="weeks"></main>
+
+  <p class="foot">The plan is locked. It changes only through the switches written in PLAN.md: this 5K, the 10 km test in week 7, the sub-3 marathon on 21 February, travel, and the Bath Half. Matches PLAN.md, issued 30 November 2026.</p>
+</div>
+
+<script id="plan-data">
+var RACE = "2027-04-18";
+var WHY = {
+ "easy": "Recovery. It adds volume without adding cost.",
+ "easy_str": "Recovery, plus the strength work that protects the knee and makes each stride cheaper.",
+ "easy_hill": "Recovery between the two sessions, with a touch of speed that costs almost nothing.",
+ "group": "Your weekly medium-long run: aerobic time on feet, kept easy so the days around it stay good.",
+ "rest": "Fresh legs for tomorrow's long run.",
+ "rest_race": "Nothing to gain today. Rest.",
+ "xmas": "A day off. The week still gets its session and its long run.",
+ "vo2": "Raises your 5K ceiling. The faster your 5K, the easier marathon pace gets.",
+ "pace5k": "Rehearses the rhythm of a 16:29, so the pace feels familiar on the day.",
+ "thr": "Builds the pace you can hold for an hour, which marathon pace sits on. It also earns the fast work.",
+ "one": "The only session this week. After a race effort the week carries threshold and no 5K-pace running.",
+ "ticked": "The 5K box is ticked, so this slot goes to threshold: the work that turns speed into a marathon.",
+ "touch": "Keeps the 5K fitness you have built. One of these every 10 to 14 days is enough.",
+ "long_quick": "Builds the long run, then asks for quicker-than-marathon running on used legs, so race pace becomes something you slow down to.",
+ "long_easy": "Time on feet. Durability is what faded in Chicago from 25 km.",
+ "long_prog": "The closest rehearsal of the last 15 km of the race, in the shoe you will race in.",
+ "alt": "One kilometre a little quicker than marathon pace, one a little slower. It teaches you to recover while still running.",
+ "floats": "Marathon work in pieces with running recoveries, a touch quicker than race pace.",
+ "mp": "Marathon pace itself, in reps, on fresh legs. This is where race pace gets tested.",
+ "mp4x5": "The last big session, 15 days out. The rep times decide the pacing on the race card.",
+ "steady": "A controlled run just under race effort. It makes marathon pace cheaper to hold.",
+ "wake": "Wakes the legs up at race rhythm without taking anything out of them.",
+ "short": "Nothing long sits the day before a race effort or a big session, so the group run shortens.",
+ "shake": "Loosens the legs for tomorrow.",
+ "race5k": "A real test of your ceiling. It decides which version of weeks 5 and 6 you run.",
+ "test10": "The road check on the track 5K. This result, not the 5K, decides whether marathon pace moves.",
+ "after": "Time on feet the day after a hard effort. No fast running today.",
+ "after_half": "Recovery from the half.",
+ "after_big": "Recovery from yesterday. The hard work for Newport is done.",
+ "half": "The benchmark five weeks out, and a full dress rehearsal for Newport.",
+ "sharp_steady": "The first sharpener, 12 days out: a controlled reminder of the effort.",
+ "sharp": "Keeps the legs quick without taking anything out before the race.",
+ "sub3": "A 42 km durability day at a pace that is easy for you, in the race shoe with race fuelling. It replaces the peak long run.",
+ "recover": "Recovery from the marathon. These two weeks decide how much of it you keep.",
+ "rest_travel": "Legs up before a long day.",
+ "mon": "Recovery from the long run. It adds volume without adding cost.",
+ "group_cut": "Yesterday was a long session, so the medium-long run gives some back.",
+ "travel": "A long flight is load enough.",
+ "travel_back": "Getting home is the job today.",
+ "heat": "Holiday running: keep the habit and let the heat work for you. Two weeks of it helps on 21 February.",
+ "heat_long": "Time on feet. In this heat the clock is the measure and pace means nothing.",
+ "rest_heat": "A day off in the middle of the trip.",
+ "sat": "A little extra volume, kept short so tomorrow's long run starts fresh.",
+ "marathon": "This is what the twenty weeks are for."
+};
+var WEEKS = [
+ {
+  "n": 1,
+  "mon": "2026-11-30",
+  "km": 80,
+  "days": [
+   {
+    "k": "session",
+    "t": "4 × 3 minutes fast",
+    "km": 11,
+    "how": "3 km warm-up. 4 × 3 min at 3:15 to 3:22 per km, 2 min jog between. Easy to finish 11 km. No rep faster than 3:12. In the dark or on ice, use the track. Strength A later in the day.",
+    "y": "vo2"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run",
+    "km": 12,
+    "how": "12 km easy and flat, average heart rate 135 or under. No pick-ups, however good it feels.",
+    "y": "easy"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run with hill strides",
+    "km": 7,
+    "how": "Easy, heart rate 135 or under. Then 6 × 20 seconds uphill, walking back down.",
+    "y": "easy_hill"
+   },
+   {
+    "k": "session",
+    "t": "4 × 2 km at threshold",
+    "km": 12,
+    "how": "2 km warm-up. 4 × 2 km at 3:36 to 3:42 per km, first rep at 3:42 to 3:45. 90 seconds jog between. Easy to finish 12 km.",
+    "y": "thr"
+   },
+   {
+    "k": "easy",
+    "t": "Group run, medium-long",
+    "km": 18,
+    "how": "With the club, easy throughout. Average heart rate 135 or under, no surges. Strength B later in the day.",
+    "y": "group"
+   },
+   {
+    "k": "rest",
+    "t": "Rest",
+    "km": 0,
+    "how": "A day off. An optional 4 to 5 km jog does not count.",
+    "y": "rest"
+   },
+   {
+    "k": "long",
+    "t": "Long run with 5 km quick",
+    "km": 20,
+    "how": "On your own. Easy for the first 14 km, heart rate 138 or under. Then 5 km quicker than marathon pace: start at 3:50 to 3:55 per km and lean in, no kilometre faster than 3:40. 1 km easy to finish, walked if the knee asks. Take fuel.",
+    "y": "long_quick"
+   }
+  ]
+ },
+ {
+  "n": 2,
+  "mon": "2026-12-07",
+  "km": 82,
+  "note": "Book the blood test by Friday 11 December.",
+  "days": [
+   {
+    "k": "easy",
+    "t": "Easy run",
+    "km": 8,
+    "how": "Easy pace, average heart rate 135 or under.",
+    "y": "mon"
+   },
+   {
+    "k": "session",
+    "t": "4 × 1 km at 5K pace",
+    "km": 11,
+    "how": "3 km warm-up. 4 × 1 km at 3:16 to 3:20, 2 min jog between. Easy to finish 11 km. Strength A later in the day.",
+    "y": "pace5k"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run with hill strides",
+    "km": 9,
+    "how": "Easy, heart rate 135 or under. Then 6 × 20 seconds uphill, walking back down.",
+    "y": "easy_hill"
+   },
+   {
+    "k": "session",
+    "t": "5 × 2 km at threshold",
+    "km": 14,
+    "how": "2 km warm-up. 5 × 2 km at 3:36 to 3:42 per km, first rep at 3:42 to 3:45. 90 seconds jog between. Easy to finish 14 km.",
+    "y": "thr"
+   },
+   {
+    "k": "easy",
+    "t": "Group run, medium-long",
+    "km": 18,
+    "how": "With the club, easy throughout. Average heart rate 135 or under, no surges. Strength B later in the day.",
+    "y": "group"
+   },
+   {
+    "k": "rest",
+    "t": "Rest",
+    "km": 0,
+    "how": "A day off. An optional 4 to 5 km jog does not count.",
+    "y": "rest"
+   },
+   {
+    "k": "long",
+    "t": "Long run with 5 km quick",
+    "km": 22,
+    "how": "On your own. Easy for the first 16 km, heart rate 138 or under. Then 5 km quicker than marathon pace: start at 3:50 to 3:55 per km and lean in, no kilometre faster than 3:40. 1 km easy to finish, walked if the knee asks. Take fuel.",
+    "y": "long_quick"
+   }
+  ]
+ },
+ {
+  "n": 3,
+  "mon": "2026-12-14",
+  "km": 69,
+  "flag": "5K",
+  "note": "5K week. The aim on Saturday is 16:29.",
+  "days": [
+   {
+    "k": "easy",
+    "t": "Easy run",
+    "km": 6,
+    "how": "Easy pace, average heart rate 135 or under.",
+    "y": "mon"
+   },
+   {
+    "k": "session",
+    "t": "4 × 2 km at threshold",
+    "km": 12,
+    "how": "2 km warm-up. 4 × 2 km at 3:36 to 3:42 per km, first rep at 3:42 to 3:45. 90 seconds jog between. Easy to finish 12 km. Strength A later in the day.",
+    "y": "thr"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run with hill strides",
+    "km": 6,
+    "how": "Easy, heart rate 135 or under. Then 6 × 20 seconds uphill, walking back down.",
+    "y": "easy_hill"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run with 4 × 200 m",
+    "km": 8,
+    "how": "Easy running, then 4 × 200 m at race rhythm, about 40 seconds each, walking back fully between.",
+    "y": "wake"
+   },
+   {
+    "k": "easy",
+    "t": "Short easy run",
+    "km": 7,
+    "how": "7 km easy. Run the first part of the group run and peel off, or go alone. Not the full route.",
+    "y": "short"
+   },
+   {
+    "k": "race",
+    "t": "5000 m on the track, aiming for 16:29",
+    "km": 10,
+    "how": "3 km warm-up with 4 strides. 12 and a half laps at 79 seconds each. Pass 1 km in 3:18, 2 km in 6:36, 3 km in 9:53 and 4 km in 13:11. First kilometre no faster than 3:17. 2 km cool-down.",
+    "y": "race5k"
+   },
+   {
+    "k": "long",
+    "t": "Long run, all easy",
+    "km": 20,
+    "how": "20 km easy, heart rate 138 or under. Take fuel.",
+    "y": "after"
+   }
+  ]
+ },
+ {
+  "n": 4,
+  "mon": "2026-12-21",
+  "km": 80,
+  "note": "Christmas week: one session. Friday is Christmas Day and is off.",
+  "days": [
+   {
+    "k": "easy",
+    "t": "Easy run",
+    "km": 8,
+    "how": "Easy pace, average heart rate 135 or under.",
+    "y": "mon"
+   },
+   {
+    "k": "session",
+    "t": "4 × 3 km at threshold",
+    "km": 16,
+    "how": "2 km warm-up. 4 × 3 km at 3:36 to 3:42 per km, first rep at 3:42 to 3:45. 2 min jog between. Easy to finish 16 km. Strength A later in the day.",
+    "y": "one"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run with hill strides",
+    "km": 10,
+    "how": "Easy, heart rate 135 or under. Then 6 × 20 seconds uphill, walking back down.",
+    "y": "easy_hill"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run",
+    "km": 10,
+    "how": "Easy pace, average heart rate 135 or under. Strength B later in the day.",
+    "y": "easy"
+   },
+   {
+    "k": "rest",
+    "t": "Rest",
+    "km": 0,
+    "how": "Christmas Day. If the group runs, swap today with Saturday.",
+    "y": "xmas"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run",
+    "km": 10,
+    "how": "Easy pace, average heart rate 135 or under.",
+    "y": "easy"
+   },
+   {
+    "k": "long",
+    "t": "Long run, all easy",
+    "km": 26,
+    "how": "26 km easy, heart rate 138 or under. Take fuel.",
+    "y": "long_easy"
+   }
+  ]
+ },
+ {
+  "n": 5,
+  "mon": "2026-12-28",
+  "km": 92,
+  "note": "Friday is New Year's Day: if the group is not out, run the 18 km alone.",
+  "days": [
+   {
+    "k": "easy",
+    "t": "Easy run",
+    "km": 8,
+    "how": "Easy pace, average heart rate 135 or under.",
+    "y": "mon"
+   },
+   {
+    "k": "session",
+    "t": "5 × 800 m fast",
+    "km": 13,
+    "how": "3 km warm-up. 5 × 800 m at {FAST}, 400 m jog between. Easy to finish 13 km. Strength A later in the day.",
+    "y": "vo2",
+    "A": {
+     "t": "4 × 2 km at threshold",
+     "how": "2 km warm-up. 4 × 2 km at 3:36 to 3:42 per km, first rep at 3:42 to 3:45. 90 seconds jog between. Easy to finish 13 km. Strength A later in the day.",
+     "y": "ticked"
+    }
+   },
+   {
+    "k": "easy",
+    "t": "Easy run with hill strides",
+    "km": 12,
+    "how": "Easy, heart rate 135 or under. Then 6 × 20 seconds uphill, walking back down.",
+    "y": "easy_hill"
+   },
+   {
+    "k": "session",
+    "t": "4 × 2 km with 1 km floats",
+    "km": 15,
+    "how": "2 km warm-up. 4 × 2 km at 3:46 to 3:50, each followed by 1 km at 4:08 to 4:15. 1 km easy to finish.",
+    "y": "floats"
+   },
+   {
+    "k": "easy",
+    "t": "Group run, medium-long",
+    "km": 18,
+    "how": "With the club, easy throughout. Average heart rate 135 or under, no surges. Strength B later in the day.",
+    "y": "group"
+   },
+   {
+    "k": "rest",
+    "t": "Rest",
+    "km": 0,
+    "how": "A day off. An optional 4 to 5 km jog does not count.",
+    "y": "rest"
+   },
+   {
+    "k": "long",
+    "t": "Long run with 6 km quick",
+    "km": 26,
+    "how": "On your own. Easy for the first 19 km, heart rate 138 or under. Then 6 km quicker than marathon pace: start at 3:50 to 3:55 per km and lean in, no kilometre faster than 3:40. 1 km easy to finish, walked if the knee asks. Take fuel.",
+    "y": "long_quick"
+   }
+  ]
+ },
+ {
+  "n": 6,
+  "mon": "2027-01-04",
+  "km": 102,
+  "note": "The first week over 100 km. Gear-page screenshot due by Sunday 3 January, if not sent already.",
+  "days": [
+   {
+    "k": "easy",
+    "t": "Easy run",
+    "km": 8,
+    "how": "Easy pace, average heart rate 135 or under.",
+    "y": "mon"
+   },
+   {
+    "k": "session",
+    "t": "10 × 400 m fast",
+    "km": 13,
+    "how": "3 km warm-up. 10 × 400 m in 75 to 78 seconds, 60 seconds jog between. Easy to finish 13 km. Strength A later in the day.",
+    "y": "vo2",
+    "A": {
+     "t": "6 × 400 m fast",
+     "how": "3 km warm-up. 6 × 400 m in 75 to 78 seconds, 60 seconds jog between. Easy to finish 13 km. Strength A later in the day.",
+     "y": "touch"
+    }
+   },
+   {
+    "k": "easy",
+    "t": "Easy run with hill strides",
+    "km": 13,
+    "how": "Easy, heart rate 135 or under. Then 6 × 20 seconds uphill, walking back down.",
+    "y": "easy_hill"
+   },
+   {
+    "k": "session",
+    "t": "4 × 3 km at threshold",
+    "km": 16,
+    "how": "2 km warm-up. 4 × 3 km at 3:36 to 3:42 per km, first rep at 3:42 to 3:45. 2 min jog between. Easy to finish 16 km.",
+    "y": "thr"
+   },
+   {
+    "k": "easy",
+    "t": "Group run, medium-long",
+    "km": 18,
+    "how": "With the club, easy throughout. Average heart rate 135 or under, no surges. Strength B later in the day.",
+    "y": "group"
+   },
+   {
+    "k": "easy",
+    "t": "Short easy run",
+    "km": 6,
+    "how": "6 km very easy. Keep it short: tomorrow is the long run.",
+    "y": "sat"
+   },
+   {
+    "k": "long",
+    "t": "Long run with 5 km quick",
+    "km": 28,
+    "how": "On your own. Easy for the first 22 km, heart rate 138 or under. Then 5 km quicker than marathon pace: start at 3:50 to 3:55 per km and lean in, no kilometre faster than 3:40. 1 km easy to finish, walked if the knee asks. Take fuel.",
+    "y": "long_quick"
+   }
+  ]
+ },
+ {
+  "n": 7,
+  "mon": "2027-01-11",
+  "km": 85,
+  "flag": "10 km test",
+  "fs": "10 km",
+  "note": "Test week. The 10 km on the road is what decides marathon pace. If you are away, it moves to the first Saturday home.",
+  "days": [
+   {
+    "k": "easy",
+    "t": "Easy run",
+    "km": 8,
+    "how": "Easy pace, average heart rate 135 or under.",
+    "y": "mon"
+   },
+   {
+    "k": "session",
+    "t": "3 × 3 km at threshold",
+    "km": 13,
+    "how": "2 km warm-up. 3 × 3 km at 3:36 to 3:42 per km, first rep at 3:42 to 3:45. 2 min jog between. Easy to finish 13 km. Strength A later in the day.",
+    "y": "thr"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run with hill strides",
+    "km": 9,
+    "how": "Easy, heart rate 135 or under. Then 6 × 20 seconds uphill, walking back down.",
+    "y": "easy_hill"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run with 4 × 200 m",
+    "km": 9,
+    "how": "Easy running, then 4 × 200 m at race rhythm, about 40 seconds each, walking back fully between.",
+    "y": "wake"
+   },
+   {
+    "k": "easy",
+    "t": "Short easy run",
+    "km": 7,
+    "how": "7 km easy. Run the first part of the group run and peel off, or go alone. Not the full route.",
+    "y": "short"
+   },
+   {
+    "k": "race",
+    "t": "10 km test",
+    "km": 15,
+    "how": "3 km warm-up with strides. 10 km all out on the flat path in daylight, alone and even-paced, or a road 10K race this weekend. 2 km cool-down.",
+    "y": "test10"
+   },
+   {
+    "k": "long",
+    "t": "Long run, all easy",
+    "km": 24,
+    "how": "24 km easy, heart rate 138 or under. Take fuel.",
+    "y": "after"
+   }
+  ]
+ },
+ {
+  "n": 8,
+  "mon": "2027-01-18",
+  "km": 101,
+  "note": "Race fuelling plan due this week. Sunday is the first 32 km, in the shoe you plan to race in.",
+  "days": [
+   {
+    "k": "easy",
+    "t": "Easy run",
+    "km": 8,
+    "how": "Easy pace, average heart rate 135 or under.",
+    "y": "mon"
+   },
+   {
+    "k": "session",
+    "t": "Alternating kilometres, 12 km",
+    "km": 16,
+    "how": "2 km warm-up. 12 km alternating: one kilometre at 3:46 to 3:50, the next at 4:08 to 4:15. Keep the slower ones honest, never under 4:05. Easy to finish 16 km. Strength A later in the day.",
+    "y": "alt"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run with hill strides",
+    "km": 10,
+    "how": "Easy, heart rate 135 or under. Then 6 × 20 seconds uphill, walking back down.",
+    "y": "easy_hill"
+   },
+   {
+    "k": "session",
+    "t": "4 × 3 km at threshold",
+    "km": 17,
+    "how": "2 km warm-up. 4 × 3 km at 3:36 to 3:42 per km, first rep at 3:42 to 3:45. 2 min jog between. Easy to finish 17 km.",
+    "y": "thr"
+   },
+   {
+    "k": "easy",
+    "t": "Group run, medium-long",
+    "km": 18,
+    "how": "With the club, easy throughout. Average heart rate 135 or under, no surges. Strength B later in the day.",
+    "y": "group"
+   },
+   {
+    "k": "rest",
+    "t": "Rest",
+    "km": 0,
+    "how": "A day off. An optional 4 to 5 km jog does not count.",
+    "y": "rest"
+   },
+   {
+    "k": "long",
+    "t": "Long run, easy to steady",
+    "km": 32,
+    "how": "32 km in the shoe you plan to race in. Easy for the first half, heart rate 138 or under. Let the second half come up to steady if it wants to, average 145 or under. Take fuel.",
+    "y": "long_easy"
+   }
+  ]
+ },
+ {
+  "n": 9,
+  "mon": "2027-01-25",
+  "km": 82,
+  "note": "Mauritius from Thursday. Everything there is by feel, at first light. Heart rate reads high in the heat, so ignore the caps. Move the days around freely out there, with an easy day either side of each long run.",
+  "days": [
+   {
+    "k": "easy",
+    "t": "Easy run",
+    "km": 8,
+    "how": "Easy pace, average heart rate 135 or under.",
+    "y": "mon"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run with hill strides",
+    "km": 12,
+    "how": "Easy, heart rate 135 or under. Then 6 × 20 seconds uphill, walking back down.",
+    "y": "easy_hill"
+   },
+   {
+    "k": "session",
+    "t": "5 × 2 km with 1 km floats",
+    "km": 18,
+    "how": "2 km warm-up. 5 × 2 km at 3:46 to 3:50, each followed by 1 km at 4:08 to 4:15. 1 km easy to finish. Strength A later in the day.",
+    "y": "floats"
+   },
+   {
+    "k": "rest",
+    "t": "Rest",
+    "km": 0,
+    "how": "Travel day. No run.",
+    "y": "travel"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run, by feel",
+    "km": 8,
+    "how": "Easy by feel at first light. Heart rate reads high in the heat: ignore the cap and keep it conversational. Strength B later in the day.",
+    "y": "heat"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run, by feel with strides",
+    "km": 10,
+    "how": "Easy by feel at first light. Heart rate reads high in the heat: ignore the cap and keep it conversational. Finish with 6 relaxed strides of 20 seconds.",
+    "y": "heat"
+   },
+   {
+    "k": "long",
+    "t": "Long run by time, 2 hours 15 minutes",
+    "km": 26,
+    "how": "2 hours 15 minutes easy by feel, starting at first light. About 26 km, but the clock decides, not the distance. Drink every 20 minutes and carry fuel. No fast running.",
+    "y": "heat_long"
+   }
+  ]
+ },
+ {
+  "n": 10,
+  "mon": "2027-02-01",
+  "km": 76,
+  "note": "Mauritius all week. Home on Sunday.",
+  "days": [
+   {
+    "k": "easy",
+    "t": "Easy run, by feel",
+    "km": 10,
+    "how": "Easy by feel at first light. Heart rate reads high in the heat: ignore the cap and keep it conversational.",
+    "y": "heat"
+   },
+   {
+    "k": "session",
+    "t": "3 × 6 minutes of 40 seconds hard, 20 easy, by effort",
+    "km": 11,
+    "how": "At first light. 3 km warm-up. 3 sets of 6 minutes: 40 seconds hard, 20 seconds floating, by effort, with no pace target. 2 minutes jog between sets. Easy to finish 11 km. Strength A later in the day.",
+    "y": "touch"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run, by feel with strides",
+    "km": 10,
+    "how": "Easy by feel at first light. Heart rate reads high in the heat: ignore the cap and keep it conversational. Finish with 6 relaxed strides of 20 seconds.",
+    "y": "heat"
+   },
+   {
+    "k": "long",
+    "t": "Long run by time, 2 hours 35 minutes",
+    "km": 29,
+    "how": "2 hours 35 minutes easy by feel, starting at first light. About 29 km, but the clock decides, not the distance. Drink every 20 minutes and carry fuel. No fast running.",
+    "y": "heat_long"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run, by feel",
+    "km": 6,
+    "how": "Easy by feel at first light. Heart rate reads high in the heat: ignore the cap and keep it conversational. Strength B later in the day.",
+    "y": "heat"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run, by feel",
+    "km": 10,
+    "how": "Easy by feel at first light. Heart rate reads high in the heat: ignore the cap and keep it conversational.",
+    "y": "heat"
+   },
+   {
+    "k": "rest",
+    "t": "Rest",
+    "km": 0,
+    "how": "Travel day. No run.",
+    "y": "travel"
+   }
+  ]
+ },
+ {
+  "n": 11,
+  "mon": "2027-02-08",
+  "km": 86,
+  "note": "Home. Route and pacing brief for the marathon due Monday 8 February. Go or no-go is decided on Wednesday 17 February.",
+  "days": [
+   {
+    "k": "easy",
+    "t": "Easy run, or rest",
+    "km": 6,
+    "how": "Easy, or a day off if you landed today.",
+    "y": "travel_back"
+   },
+   {
+    "k": "session",
+    "t": "8 × 400 m fast",
+    "km": 12,
+    "how": "3 km warm-up. 8 × 400 m in 75 to 78 seconds, 60 seconds jog between. Easy to finish 12 km. If you landed yesterday, run this easy instead. Strength A later in the day.",
+    "y": "touch"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run with hill strides",
+    "km": 8,
+    "how": "Easy, heart rate 135 or under. Then 6 × 20 seconds uphill, walking back down.",
+    "y": "easy_hill"
+   },
+   {
+    "k": "session",
+    "t": "3 × 5 km at marathon pace",
+    "km": 21,
+    "how": "2 km warm-up. 3 × 5 km at 3:54 to 3:58 per km with a 1 km float at about 4:10 between. First rep at the slow edge, no surges. 2 km easy to finish, walked if the knee asks. Take fuel.",
+    "y": "mp"
+   },
+   {
+    "k": "easy",
+    "t": "Group run, turned early",
+    "km": 15,
+    "how": "With the club, easy, average heart rate 135 or under. Turn early: 15 km is enough the morning after a long session. Strength B later in the day.",
+    "y": "group_cut"
+   },
+   {
+    "k": "rest",
+    "t": "Rest",
+    "km": 0,
+    "how": "A day off. An optional 4 to 5 km jog does not count.",
+    "y": "rest"
+   },
+   {
+    "k": "long",
+    "t": "Long run, all easy",
+    "km": 24,
+    "how": "24 km easy, heart rate 138 or under. Take fuel.",
+    "y": "long_easy"
+   }
+  ]
+ },
+ {
+  "n": 12,
+  "mon": "2027-02-15",
+  "km": 78,
+  "flag": "Sub-3",
+  "note": "Sub-3 marathon week: a measured 42.2 km on the path, or a flat race if you find one that weekend. Carb-load on Friday and Saturday exactly as you will before Newport.",
+  "days": [
+   {
+    "k": "easy",
+    "t": "Easy run",
+    "km": 7,
+    "how": "Easy pace, average heart rate 135 or under.",
+    "y": "mon"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run with strides",
+    "km": 10,
+    "how": "Easy, then 6 relaxed strides of 20 seconds. Strength A later, half the usual.",
+    "y": "sharp"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run",
+    "km": 8,
+    "how": "Easy pace, average heart rate 135 or under.",
+    "y": "easy"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run",
+    "km": 8,
+    "how": "Easy pace, average heart rate 135 or under.",
+    "y": "easy"
+   },
+   {
+    "k": "rest",
+    "t": "Rest",
+    "km": 0,
+    "how": "A day off.",
+    "y": "rest_travel"
+   },
+   {
+    "k": "easy",
+    "t": "Shakeout with strides",
+    "km": 3,
+    "how": "Very easy, then 4 relaxed strides of 20 seconds.",
+    "y": "shake"
+   },
+   {
+    "k": "race",
+    "t": "Marathon with your friend, under 3 hours",
+    "km": 42.2,
+    "how": "4:13 to 4:15 per km from the first kilometre to the last: halfway in 1:29:00 to 1:29:40. Never faster than 4:10. In the race shoe, with Newport fuelling and every cup counted; on the path, place bottles beforehand. If he fades, stay with him. If he flies, let him go after 35 km. If the knee tightens and does not settle, you stop.",
+    "y": "sub3"
+   }
+  ]
+ },
+ {
+  "n": 13,
+  "mon": "2027-02-22",
+  "km": 64,
+  "note": "Recovery week. The race shoe is decided on how the marathon went.",
+  "days": [
+   {
+    "k": "rest",
+    "t": "Rest",
+    "km": 0,
+    "how": "A day off.",
+    "y": "recover"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run",
+    "km": 8,
+    "how": "Easy pace, average heart rate 135 or under.",
+    "y": "recover"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run",
+    "km": 10,
+    "how": "Easy pace, average heart rate 135 or under.",
+    "y": "recover"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run",
+    "km": 10,
+    "how": "Easy pace, average heart rate 135 or under. Strength A later, half the usual.",
+    "y": "recover"
+   },
+   {
+    "k": "easy",
+    "t": "Group run, cut short",
+    "km": 14,
+    "how": "With the club, easy. Turn early: 14 km is enough this week.",
+    "y": "recover"
+   },
+   {
+    "k": "rest",
+    "t": "Rest",
+    "km": 0,
+    "how": "A day off. An optional 4 to 5 km jog does not count.",
+    "y": "rest"
+   },
+   {
+    "k": "long",
+    "t": "Long run, all easy",
+    "km": 22,
+    "how": "22 km easy, heart rate 138 or under. Take fuel.",
+    "y": "recover"
+   }
+  ]
+ },
+ {
+  "n": 14,
+  "mon": "2027-03-01",
+  "km": 94,
+  "note": "Bath Half go or no-go: if the knee or the legs are not right this week, the half is run at marathon pace, not raced.",
+  "days": [
+   {
+    "k": "easy",
+    "t": "Easy run",
+    "km": 8,
+    "how": "Easy pace, average heart rate 135 or under.",
+    "y": "mon"
+   },
+   {
+    "k": "session",
+    "t": "8 × 400 m fast",
+    "km": 13,
+    "how": "3 km warm-up. 8 × 400 m in 75 to 78 seconds, 60 seconds jog between. Easy to finish 13 km. Strength A later in the day.",
+    "y": "touch"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run with hill strides",
+    "km": 13,
+    "how": "Easy, heart rate 135 or under. Then 6 × 20 seconds uphill, walking back down.",
+    "y": "easy_hill"
+   },
+   {
+    "k": "session",
+    "t": "5 × 2 km at marathon pace, 1 km floats",
+    "km": 18,
+    "how": "2 km warm-up. 5 × 2 km at 3:54 to 3:58, each followed by a 1 km float at about 4:10. First rep at the slow edge. 1 km easy to finish, walked if the knee asks.",
+    "y": "mp"
+   },
+   {
+    "k": "easy",
+    "t": "Group run, turned early",
+    "km": 14,
+    "how": "With the club, easy, average heart rate 135 or under. Turn early: 14 km is enough the morning after a long session. Strength B later in the day.",
+    "y": "group_cut"
+   },
+   {
+    "k": "rest",
+    "t": "Rest",
+    "km": 0,
+    "how": "A day off. An optional 4 to 5 km jog does not count.",
+    "y": "rest"
+   },
+   {
+    "k": "long",
+    "t": "Long run with 5 km quick",
+    "km": 28,
+    "how": "On your own. Easy for the first 22 km, heart rate 138 or under. Then 5 km quicker than marathon pace: start at 3:50 to 3:55 per km and lean in, no kilometre faster than 3:40. 1 km easy to finish, walked if the knee asks. Take fuel.",
+    "y": "long_quick"
+   }
+  ]
+ },
+ {
+  "n": 15,
+  "mon": "2027-03-08",
+  "km": 76,
+  "flag": "Bath Half",
+  "fs": "Half",
+  "note": "Bath Half week.",
+  "days": [
+   {
+    "k": "easy",
+    "t": "Easy run",
+    "km": 8,
+    "how": "Easy pace, average heart rate 135 or under.",
+    "y": "mon"
+   },
+   {
+    "k": "session",
+    "t": "3 × 3 km at threshold",
+    "km": 13,
+    "how": "2 km warm-up. 3 × 3 km at 3:36 to 3:42 per km, first rep at 3:42 to 3:45. 2 min jog between. Easy to finish 13 km. Strength A later in the day.",
+    "y": "thr"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run with hill strides",
+    "km": 11,
+    "how": "Easy, heart rate 135 or under. Then 6 × 20 seconds uphill, walking back down.",
+    "y": "easy_hill"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run with 4 × 200 m",
+    "km": 8,
+    "how": "Easy running, then 4 × 200 m at race rhythm, about 40 seconds each, walking back fully between.",
+    "y": "wake"
+   },
+   {
+    "k": "easy",
+    "t": "Short easy run",
+    "km": 6,
+    "how": "6 km easy. Run the first part of the group run and peel off, or go alone. Not the full route.",
+    "y": "short"
+   },
+   {
+    "k": "easy",
+    "t": "Shakeout with strides",
+    "km": 4,
+    "how": "Very easy, then 4 relaxed strides of 20 seconds.",
+    "y": "shake"
+   },
+   {
+    "k": "race",
+    "t": "Bath Half, raced",
+    "km": 26,
+    "how": "3 km warm-up. Race the half in the Newport shoe, with Newport fuelling and a pacing card in the Newport format. 2 km cool-down.",
+    "y": "half"
+   }
+  ]
+ },
+ {
+  "n": 16,
+  "mon": "2027-03-15",
+  "km": 100,
+  "days": [
+   {
+    "k": "easy",
+    "t": "Easy run, or rest",
+    "km": 6,
+    "how": "Easy, or take the day off if the legs ask for it.",
+    "y": "after_half"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run",
+    "km": 10,
+    "how": "Easy pace, average heart rate 135 or under. Strength A later in the day.",
+    "y": "easy"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run with hill strides",
+    "km": 13,
+    "how": "Easy, heart rate 135 or under. Then 6 × 20 seconds uphill, walking back down.",
+    "y": "easy_hill"
+   },
+   {
+    "k": "session",
+    "t": "Steady run, 12 km",
+    "km": 15,
+    "how": "2 km warm-up. 12 km steady at an average heart rate of 145 or under: expect about 4:05 to 4:20 per km. 1 km easy.",
+    "y": "steady"
+   },
+   {
+    "k": "easy",
+    "t": "Group run, medium-long",
+    "km": 18,
+    "how": "With the club, easy throughout. Average heart rate 135 or under, no surges. Strength B later in the day.",
+    "y": "group"
+   },
+   {
+    "k": "easy",
+    "t": "Short easy run",
+    "km": 4,
+    "how": "4 km very easy. Keep it short: tomorrow is the long run.",
+    "y": "sat"
+   },
+   {
+    "k": "long",
+    "t": "Long run, easy to steady",
+    "km": 34,
+    "how": "34 km. Easy for the first half, heart rate 138 or under. Let the second half come up to steady if it wants to, average 145 or under. Take fuel.",
+    "y": "long_easy"
+   }
+  ]
+ },
+ {
+  "n": 17,
+  "mon": "2027-03-22",
+  "km": 106,
+  "note": "The biggest week, 106 km. Race card format drafted on Monday 22 March.",
+  "days": [
+   {
+    "k": "easy",
+    "t": "Easy run",
+    "km": 8,
+    "how": "Easy pace, average heart rate 135 or under.",
+    "y": "mon"
+   },
+   {
+    "k": "session",
+    "t": "3 × 6 minutes of 40 seconds hard, 20 easy",
+    "km": 15,
+    "how": "3 km warm-up. 3 sets of 6 minutes: each minute is 40 seconds hard, 20 seconds floating. 2 minutes jog between sets. Easy to finish 15 km. Strength A later in the day.",
+    "y": "touch"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run with hill strides",
+    "km": 12,
+    "how": "Easy, heart rate 135 or under. Then 6 × 20 seconds uphill, walking back down.",
+    "y": "easy_hill"
+   },
+   {
+    "k": "session",
+    "t": "6 × 2 km at marathon pace",
+    "km": 20,
+    "how": "2 km warm-up. 6 × 2 km at 3:54 to 3:58, each followed by a 1 km float at about 4:10. Run the last float too. Take fuel.",
+    "y": "mp"
+   },
+   {
+    "k": "easy",
+    "t": "Group run, turned early",
+    "km": 14,
+    "how": "With the club, easy, average heart rate 135 or under. Turn early: 14 km is enough the morning after a long session. Strength B later in the day.",
+    "y": "group_cut"
+   },
+   {
+    "k": "easy",
+    "t": "Short easy run",
+    "km": 5,
+    "how": "5 km very easy. Keep it short: tomorrow is the long run.",
+    "y": "sat"
+   },
+   {
+    "k": "long",
+    "t": "Long run, last 12 km near marathon pace",
+    "km": 32,
+    "how": "32 km in the race shoe. 20 km easy, then 12 km at 5 to 10 seconds per km slower than marathon pace. Stop there: walk the cool-down. Race fuelling.",
+    "y": "long_prog"
+   }
+  ]
+ },
+ {
+  "n": 18,
+  "mon": "2027-03-29",
+  "km": 88,
+  "note": "Race card paces set on Sunday 4 April, after Saturday's session.",
+  "days": [
+   {
+    "k": "easy",
+    "t": "Easy run",
+    "km": 8,
+    "how": "Easy pace, average heart rate 135 or under.",
+    "y": "mon"
+   },
+   {
+    "k": "session",
+    "t": "8 × 400 m fast",
+    "km": 13,
+    "how": "3 km warm-up. 8 × 400 m in 75 to 78 seconds, 60 seconds jog between. Easy to finish 13 km. Strength A later in the day.",
+    "y": "touch"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run with hill strides",
+    "km": 12,
+    "how": "Easy, heart rate 135 or under. Then 6 × 20 seconds uphill, walking back down. Strength B later in the day.",
+    "y": "easy_hill"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run",
+    "km": 8,
+    "how": "Easy pace, average heart rate 135 or under.",
+    "y": "easy"
+   },
+   {
+    "k": "easy",
+    "t": "Short easy run",
+    "km": 6,
+    "how": "6 km easy. Run the first part of the group run and peel off, or go alone. Not the full route.",
+    "y": "short"
+   },
+   {
+    "k": "session",
+    "t": "4 × 5 km at marathon pace",
+    "km": 28,
+    "how": "3 km warm-up. 4 × 5 km at marathon pace with 800 m floats, in the race shoe. First rep at the slow edge. Easy to finish 28 km. Fuel exactly as you will at Newport.",
+    "y": "mp4x5"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run",
+    "km": 13,
+    "how": "Easy pace, average heart rate 135 or under.",
+    "y": "after_big"
+   }
+  ]
+ },
+ {
+  "n": 19,
+  "mon": "2027-04-05",
+  "km": 70,
+  "note": "No club or partner runs from here.",
+  "days": [
+   {
+    "k": "easy",
+    "t": "Easy run",
+    "km": 8,
+    "how": "Easy pace, average heart rate 135 or under.",
+    "y": "mon"
+   },
+   {
+    "k": "session",
+    "t": "Steady run, 10 km",
+    "km": 13,
+    "how": "2 km warm-up. 10 km steady at an average heart rate of 145 or under: expect about 4:05 to 4:20 per km. 1 km easy. Strength A later, half the usual.",
+    "y": "sharp_steady"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run with hill strides",
+    "km": 10,
+    "how": "Easy, heart rate 135 or under. Then 6 × 20 seconds uphill, walking back down.",
+    "y": "easy_hill"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run",
+    "km": 8,
+    "how": "Easy pace, average heart rate 135 or under.",
+    "y": "easy"
+   },
+   {
+    "k": "session",
+    "t": "7 × 1 km quick with 500 m floats",
+    "km": 13,
+    "how": "2.5 km warm-up. 7 × 1 km at 3:44 to 3:48 with a 500 m float between. Alone. Easy to finish 13 km.",
+    "y": "sharp"
+   },
+   {
+    "k": "rest",
+    "t": "Rest",
+    "km": 0,
+    "how": "A day off. An optional 4 to 5 km jog does not count.",
+    "y": "rest"
+   },
+   {
+    "k": "long",
+    "t": "Long run, all easy",
+    "km": 18,
+    "how": "18 km easy, heart rate 138 or under. Take fuel.",
+    "y": "long_easy"
+   }
+  ]
+ },
+ {
+  "n": 20,
+  "mon": "2027-04-12",
+  "km": 30,
+  "flag": "Newport",
+  "note": "Race week. Final check of the card against the forecast on Thursday 15 April.",
+  "days": [
+   {
+    "k": "easy",
+    "t": "Easy run",
+    "km": 6,
+    "how": "Easy pace, average heart rate 135 or under.",
+    "y": "easy"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run with strides",
+    "km": 8,
+    "how": "Easy, then 6 relaxed strides of 20 seconds on the flat.",
+    "y": "sharp"
+   },
+   {
+    "k": "session",
+    "t": "3 × 1 km at marathon pace",
+    "km": 8,
+    "how": "2 km warm-up. 3 × 1 km at marathon pace, 2 min jog between. Easy to finish 8 km.",
+    "y": "sharp"
+   },
+   {
+    "k": "easy",
+    "t": "Easy run",
+    "km": 5,
+    "how": "Easy pace, average heart rate 135 or under.",
+    "y": "easy"
+   },
+   {
+    "k": "rest",
+    "t": "Rest",
+    "km": 0,
+    "how": "A day off.",
+    "y": "rest_race"
+   },
+   {
+    "k": "easy",
+    "t": "Shakeout with strides",
+    "km": 3,
+    "how": "Very easy, then 4 relaxed strides of 20 seconds.",
+    "y": "shake"
+   },
+   {
+    "k": "race",
+    "t": "Newport Marathon",
+    "km": 42.2,
+    "how": "Run the race card.",
+    "y": "marathon"
+   }
+  ]
+ }
+];
+</script>
+<script>
+(function(){
+  var DOW=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function d0(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
+  function add(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x;}
+  function fmt(d){return d.getDate()+" "+MON[d.getMonth()];}
+  function kmTxt(v){return (Math.round(v*10)/10).toString();}
+  var today=new Date(); today.setHours(0,0,0,0);
+  var race=d0(RACE), start=d0(WEEKS[0].mon);
+  var daysTo=Math.round((race-today)/86400000);
+  var cur=null;
+  WEEKS.forEach(function(w){var a=d0(w.mon), b=add(a,6); if(today>=a && today<=b) cur=w.n;});
+  var mode = location.hash==="#a" ? "A" : (location.hash==="#b" ? "B" : "");
+  function fast(){return mode==="A" ? "3:13 to 3:20 per km" : "3:15 to 3:22 per km";}
+
+  var now=document.getElementById("now");
+  if(daysTo<0){ now.textContent="The race has been run."; }
+  else if(today<start){ var ds=Math.round((start-today)/86400000);
+    now.innerHTML="<b>Starts "+(ds===1?"tomorrow":"in "+ds+" days")+"</b> "+daysTo+" days to the race."; }
+  else if(daysTo===0){ now.innerHTML="<b>Race day</b>"; }
+  else { now.innerHTML="<b>Week "+cur+" of 20</b> "+daysTo+" days to the race."; }
+
+  var bars=document.getElementById("bars"), nums=document.getElementById("nums"), flags=document.getElementById("flags"), max=Math.max.apply(null,WEEKS.map(function(w){return w.km;}));
+  WEEKS.forEach(function(w){
+    var b=document.createElement("button"), end=add(d0(w.mon),6);
+    b.type="button"; b.className="bar"+(end<today?" done":"")+(w.n===cur?" now":"")+(w.flag?" flagged":"");
+    b.style.height=Math.max(8,Math.round(w.km/max*100))+"%";
+    b.setAttribute("aria-label","Week "+w.n+", "+w.km+" km"+(w.flag?", "+w.flag:""));
+    var f=document.createElement("span"); if(w.flag){var fb=document.createElement("b"); fb.textContent=w.fs||w.flag; f.appendChild(fb);} flags.appendChild(f);
+    b.addEventListener("click",function(){var el=document.getElementById("w"+w.n); el.open=true; el.scrollIntoView({block:"start"});});
+    bars.appendChild(b);
+    var s=document.createElement("span"); s.textContent=w.n; nums.appendChild(s);
+  });
+
+  var host=document.getElementById("weeks");
+  function row(d,dow,date,isToday){
+    var len = d.km ? kmTxt(d.km)+"<small>km</small>" : "";
+    return '<article class="day k-'+d.k+(isToday?" today":"")+'">'+
+      '<div><span class="dow">'+dow+'</span><span class="date">'+date+'</span></div>'+
+      '<div><h3>'+d.t+'</h3><p class="how">'+d.how.replace("{FAST}",fast())+'</p>'+
+      '<p class="why"><span>Why this session?</span> '+WHY[d.y]+'</p></div>'+
+      '<div class="len">'+len+'</div></article>';
+  }
+  function renderWeeks(){
+    var open={}; Array.prototype.forEach.call(host.querySelectorAll("details[open]"),function(e){open[e.id]=1;});
+    var first=!host.firstChild; host.innerHTML="";
+    WEEKS.forEach(function(w){
+      var a=d0(w.mon), b=add(a,6);
+      var det=document.createElement("details");
+      det.className="week"+(w.n===cur?" this":""); det.id="w"+w.n;
+      var html='<summary><span class="wk-n"><small>Week</small>'+w.n+'</span>'+
+        '<span class="wk-d">'+fmt(a)+" to "+fmt(b)+(w.flag?" <em>"+w.flag+"</em>":"")+'</span>'+
+        '<span class="wk-km">'+w.km+" km"+(w.n===20?" + race":"")+'</span></summary>';
+      if(w.note) html+='<p class="note">'+w.note+'</p>';
+      w.days.forEach(function(day,i){
+        var d={k:day.k,t:day.t,km:day.km,how:day.how,y:day.y};
+        if(mode==="A" && day.A){ d.t=day.A.t; d.how=day.A.how; d.y=day.A.y; }
+        var dt=add(a,i); html+=row(d,DOW[i],fmt(dt),dt.getTime()===today.getTime());
+      });
+      det.innerHTML=html;
+      if(first ? (w.n===cur || (cur===null && today<start && w.n===1)) : open["w"+w.n]) det.open=true;
+      host.appendChild(det);
+    });
+  }
+  var TXT={"":"Not run yet. Tap a result to see what it would change.",
+    "A":"Fast reps move to 3:13 to 3:20. Week 5 swaps its fast session for threshold and week 6 trims its fast session: the 5K box is ticked, so the time goes into marathon work. Marathon pace does not move on a track 5K. The 10 km test in week 7 decides that.",
+    "B":"Nothing changes. Fast reps stay at 3:15 to 3:22 and weeks 5 and 6 keep their fast sessions."};
+  function paint(){
+    document.getElementById("p-fast").textContent=fast();
+    document.getElementById("swt").textContent=TXT[mode];
+    Array.prototype.forEach.call(document.querySelectorAll(".sw-b button"),function(b){b.setAttribute("aria-pressed", b.getAttribute("data-m")===mode ? "true":"false");});
+    renderWeeks();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".sw-b button"),function(b){
+    b.addEventListener("click",function(){
+      var m=b.getAttribute("data-m"); mode = (mode===m) ? "" : m;
+      try{ history.replaceState(null,"", mode ? "#"+mode.toLowerCase() : location.pathname+location.search); }catch(e){}
+      paint();
+    });
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
